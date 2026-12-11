@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-11",
+  "scope": "Triagem dirigida e não exaustiva dos dois artefatos do piloto. Confirmação limitada ao componente declarado no pacote oficial.",
+  "pilot_provenance": "results/public-manifest-pilot/provenance.json",
+  "screening_counts": {"confirmed": 1, "uncertain": 1, "excluded": 2},
+  "project_sources": {
+    "argo_cd": "https://github.com/argoproj/argo-cd/security/advisories",
+    "online_boutique": "https://github.com/GoogleCloudPlatform/microservices-demo/security"
+  },
+  "cases": [
+    {
+      "id": "CVE-2026-42880",
+      "ghsa": "GHSA-3v3m-wc6v-x4x3",
+      "status": "confirmed",
+      "confirmation_scope": "Versão e componente declarados no pacote oficial. Instalação em operação e pré-condições de aplicabilidade não verificadas.",
+      "sources": [
+        "https://github.com/argoproj/argo-cd/security/advisories/GHSA-3v3m-wc6v-x4x3",
+        "https://github.com/advisories/GHSA-3v3m-wc6v-x4x3",
+        "https://github.com/argoproj/argo-cd/blob/v3.2.0/server/application/application.go#L2656"
+      ],
+      "advisory_publication_date": "2026-05-01",
+      "package": "github.com/argoproj/argo-cd/v3",
+      "affected_range_for_selected_branch": ">=3.2.0, <3.2.11",
+      "selected_release": "v3.2.0",
+      "fixed_release_for_selected_branch": "v3.2.11",
+      "component": "API do argocd-server, função ServerSideDiff",
+      "declared_image": "quay.io/argoproj/argocd:v3.2.0",
+      "declared_command": "/usr/local/bin/argocd-server",
+      "artifact": "results/public-manifest-pilot/inputs/argo-cd.yaml",
+      "artifact_sha256": "51299a0ff760849a4b92bb6c0044875bc17f0725c0a475203cd555457b2e38a4",
+      "target_for_existing_manifest": "Deployment/default/argocd-server",
+      "namespace_note": "default é o fallback do motor quando o namespace está ausente no YAML.",
+      "declared_exposure_evidence": "Service com tipo implícito ClusterIP, seleção do argocd-server e NetworkPolicy de entrada permissiva para os pods selecionados.",
+      "cvss_from_project_advisory": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+      "b0": {"status": "partial_input", "missing": "Contrato, versão e saída do agente original para o caso."},
+      "b1": {"status": "ready_for_exposure", "verified_output": "results/public-manifest-pilot/argo-cd.server.json", "exposure": "controlled", "heuristic_confidence": "high"},
+      "b2": {"status": "unavailable", "missing": "Snapshot operacional autêntico e correlacionável."},
+      "independent_exposure_reference": null,
+      "ssvc_final_decision": null,
+      "missing_operational_evidence": "Digest efetivamente executado, configuração das aplicações gerenciadas, permissões, pré-condições descritas pelo advisory e alcance efetivo da API."
+    },
+    {
+      "id": "CVE-2025-49844",
+      "status": "uncertain",
+      "component": "redis-server no Deployment redis-cart da Online Boutique v0.10.3",
+      "declared_image": "redis:alpine",
+      "artifact": "results/public-manifest-pilot/inputs/online-boutique.yaml",
+      "reason": "A tag móvel não identifica o digest e a versão do Redis usados na configuração histórica. Sem vínculo confirmado, o caso permanece fora da comparação.",
+      "sources": [
+        "https://github.com/redis/redis/security/advisories/GHSA-4789-qfc9-5f9q",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-49844"
+      ]
+    },
+    {
+      "id": "CVE-2025-59531",
+      "status": "excluded",
+      "component": "argocd-server",
+      "candidate_release": "v3.2.0",
+      "reason": "Na linha 3.2, a versão candidata é posterior à correção em 3.2.0-rc2.",
+      "sources": ["https://github.com/argoproj/argo-cd/security/advisories/GHSA-f9gq-prrc-hrhc"]
+    },
+    {
+      "id": "CVE-2025-55191",
+      "status": "excluded",
+      "component": "argocd-server",
+      "candidate_release": "v3.2.0",
+      "reason": "Na linha 3.2, a versão candidata é posterior à correção em 3.2.0-rc2.",
+      "sources": ["https://github.com/argoproj/argo-cd/security/advisories/GHSA-g88p-r42r-ppp9"]
+    }
+  ]
+}
