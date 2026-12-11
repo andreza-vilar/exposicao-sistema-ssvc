@@ -1,0 +1,406 @@
+{
+  "status": "exploratory_pending_methodology_approval",
+  "certcc_commit": "357db3ec7c35d9ea17d79db8faa9b82a9a2df659",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/CERTCC/SSVC/357db3ec7c35d9ea17d79db8faa9b82a9a2df659/data/csv/ssvc/deployer_patch_application_priority_1_0_0.csv",
+      "sha256": "68491dc72505bf0703f32d8a278fc59cdaee4f515922633312bf4cc67f1b1aab"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CERTCC/SSVC/357db3ec7c35d9ea17d79db8faa9b82a9a2df659/docs/ssvc-calc/Deployer.json",
+      "sha256": "07b8ee634a2c59368558a30d2c73e3803a434f62c5a77e6333240a32e96c8051"
+    }
+  ],
+  "calculator_title": "Deployer v2.1.0",
+  "calculator_format_version": "2.0.0",
+  "official_csv_header": [
+    "row",
+    "Exploitation v1.1.0",
+    "System Exposure v1.0.1",
+    "Automatable v2.0.0",
+    "Human Impact v2.0.2",
+    "Defer, Scheduled, Out-of-Cycle, Immediate v1.0.0"
+  ],
+  "rowwise_equivalence_after_poc_label_normalization": true,
+  "valid_combinations": 72,
+  "total_groups": 24,
+  "changed_groups": 12,
+  "unchanged_groups": 12,
+  "pairwise_comparisons": [
+    {
+      "from_exposure": "small",
+      "to_exposure": "controlled",
+      "changed": 4,
+      "unchanged": 20,
+      "action_transitions": [
+        {
+          "from": "defer",
+          "to": "defer",
+          "count": 2
+        },
+        {
+          "from": "defer",
+          "to": "scheduled",
+          "count": 2
+        },
+        {
+          "from": "out-of-cycle",
+          "to": "out-of-cycle",
+          "count": 5
+        },
+        {
+          "from": "scheduled",
+          "to": "out-of-cycle",
+          "count": 2
+        },
+        {
+          "from": "scheduled",
+          "to": "scheduled",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "from_exposure": "small",
+      "to_exposure": "open",
+      "changed": 12,
+      "unchanged": 12,
+      "action_transitions": [
+        {
+          "from": "defer",
+          "to": "defer",
+          "count": 1
+        },
+        {
+          "from": "defer",
+          "to": "scheduled",
+          "count": 3
+        },
+        {
+          "from": "out-of-cycle",
+          "to": "immediate",
+          "count": 3
+        },
+        {
+          "from": "out-of-cycle",
+          "to": "out-of-cycle",
+          "count": 2
+        },
+        {
+          "from": "scheduled",
+          "to": "out-of-cycle",
+          "count": 6
+        },
+        {
+          "from": "scheduled",
+          "to": "scheduled",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "from_exposure": "controlled",
+      "to_exposure": "open",
+      "changed": 8,
+      "unchanged": 16,
+      "action_transitions": [
+        {
+          "from": "defer",
+          "to": "defer",
+          "count": 1
+        },
+        {
+          "from": "defer",
+          "to": "scheduled",
+          "count": 1
+        },
+        {
+          "from": "out-of-cycle",
+          "to": "immediate",
+          "count": 3
+        },
+        {
+          "from": "out-of-cycle",
+          "to": "out-of-cycle",
+          "count": 4
+        },
+        {
+          "from": "scheduled",
+          "to": "out-of-cycle",
+          "count": 4
+        },
+        {
+          "from": "scheduled",
+          "to": "scheduled",
+          "count": 11
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "exploitation": "none",
+      "automatable": "no",
+      "human_impact": "low",
+      "priority_by_exposure": {
+        "small": "defer",
+        "controlled": "defer",
+        "open": "defer"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "none",
+      "automatable": "no",
+      "human_impact": "medium",
+      "priority_by_exposure": {
+        "small": "defer",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "none",
+      "automatable": "no",
+      "human_impact": "high",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "none",
+      "automatable": "no",
+      "human_impact": "very high",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "none",
+      "automatable": "yes",
+      "human_impact": "low",
+      "priority_by_exposure": {
+        "small": "defer",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "none",
+      "automatable": "yes",
+      "human_impact": "medium",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "none",
+      "automatable": "yes",
+      "human_impact": "high",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "none",
+      "automatable": "yes",
+      "human_impact": "very high",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "out-of-cycle"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "public poc",
+      "automatable": "no",
+      "human_impact": "low",
+      "priority_by_exposure": {
+        "small": "defer",
+        "controlled": "defer",
+        "open": "scheduled"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "public poc",
+      "automatable": "no",
+      "human_impact": "medium",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "public poc",
+      "automatable": "no",
+      "human_impact": "high",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "public poc",
+      "automatable": "no",
+      "human_impact": "very high",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "out-of-cycle"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "public poc",
+      "automatable": "yes",
+      "human_impact": "low",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "public poc",
+      "automatable": "yes",
+      "human_impact": "medium",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "public poc",
+      "automatable": "yes",
+      "human_impact": "high",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "out-of-cycle"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "public poc",
+      "automatable": "yes",
+      "human_impact": "very high",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "out-of-cycle",
+        "open": "out-of-cycle"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "active",
+      "automatable": "no",
+      "human_impact": "low",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "scheduled"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "active",
+      "automatable": "no",
+      "human_impact": "medium",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "scheduled",
+        "open": "out-of-cycle"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "active",
+      "automatable": "no",
+      "human_impact": "high",
+      "priority_by_exposure": {
+        "small": "out-of-cycle",
+        "controlled": "out-of-cycle",
+        "open": "out-of-cycle"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "active",
+      "automatable": "no",
+      "human_impact": "very high",
+      "priority_by_exposure": {
+        "small": "out-of-cycle",
+        "controlled": "out-of-cycle",
+        "open": "immediate"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "active",
+      "automatable": "yes",
+      "human_impact": "low",
+      "priority_by_exposure": {
+        "small": "scheduled",
+        "controlled": "out-of-cycle",
+        "open": "out-of-cycle"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "active",
+      "automatable": "yes",
+      "human_impact": "medium",
+      "priority_by_exposure": {
+        "small": "out-of-cycle",
+        "controlled": "out-of-cycle",
+        "open": "out-of-cycle"
+      },
+      "changed": false
+    },
+    {
+      "exploitation": "active",
+      "automatable": "yes",
+      "human_impact": "high",
+      "priority_by_exposure": {
+        "small": "out-of-cycle",
+        "controlled": "out-of-cycle",
+        "open": "immediate"
+      },
+      "changed": true
+    },
+    {
+      "exploitation": "active",
+      "automatable": "yes",
+      "human_impact": "very high",
+      "priority_by_exposure": {
+        "small": "out-of-cycle",
+        "controlled": "out-of-cycle",
+        "open": "immediate"
+      },
+      "changed": true
+    }
+  ]
+}
